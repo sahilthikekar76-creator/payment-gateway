@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout Error | Payment Gateway</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .error-card {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .error-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .error-message {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .info {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="error-card">
+
+    <div class="error-icon">⚠️</div>
+
+    <h2 th:text="${errorTitle}">Checkout Error</h2>
+
+    <p class="error-message"
+       th:text="${errorMessage}">
+        Something went wrong.
+    </p>
+
+    <p class="info">
+        Please contact the merchant if you need a new payment link.
+    </p>
+
+</div>
+
+</body>
+</html>

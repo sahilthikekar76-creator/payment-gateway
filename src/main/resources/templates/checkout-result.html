@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Result | Payment Gateway</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .result-card {
+            background: white;
+            width: 380px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        .status {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .success { color: #16a34a; }
+        .failure { color: #dc2626; }
+
+        .details {
+            color: #555;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        a {
+            display: block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="result-card">
+
+    <h2>Payment Result</h2>
+
+    <div class="status"
+         th:classappend="${paymentResult.paymentStatus.name() == 'CAPTURED'} ? ' success' : ' failure'"
+         th:text="${paymentResult.paymentStatus}">
+    </div>
+
+    <p th:text="${paymentResult.message}"></p>
+
+    <div class="details">
+
+
+        <p>
+            Payment Status:
+            <strong th:text="${paymentResult.paymentStatus}"></strong>
+        </p>
+    </div>
+
+    <a href="javascript:window.close()">Close this page</a>
+
+</div>
+</body>
+</html>
