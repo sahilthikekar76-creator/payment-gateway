@@ -79,7 +79,7 @@ public class GatewayTransaction {
 
     @Column(nullable = false)
     @Builder.Default
-    private Integer ReconciliationAttempts=0;
+    private Integer reconciliationAttempts=0;
 
     private LocalDateTime lastReconciliationAt;
 
